@@ -1,0 +1,19 @@
+# Compiled files
+*.o
+*.out
+*.exe
+*.a
+*.so
+
+# Build folders
+build/
+cmake-build-*/
+CMakeFiles/
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*~
