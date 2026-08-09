@@ -38,6 +38,7 @@ int main(void)
                     }
                     intersection = temp;
                     intersection[index++] = array1[i];
+                    break;
                 }
             }
         }
@@ -49,6 +50,8 @@ int main(void)
         printf("%d ", intersection[i]);
     }
     printf("]");
+
+    free(intersection);
 
     return 0;
 }

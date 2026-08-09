@@ -85,5 +85,7 @@ int main(void)
         printf("%d ", unionA[i]);
     }
     printf("]");
+
+    free(unionA);
     return 0;
 }

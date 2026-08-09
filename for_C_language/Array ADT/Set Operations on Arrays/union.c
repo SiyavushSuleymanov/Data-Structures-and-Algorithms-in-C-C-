@@ -59,6 +59,6 @@ int main(void)
     printf("]");
 
     
-
+    free(unionA);
 return 0;
 }
