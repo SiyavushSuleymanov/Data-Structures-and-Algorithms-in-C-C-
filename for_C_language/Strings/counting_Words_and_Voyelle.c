@@ -17,8 +17,9 @@ int main(void)
         space++;
     }
    } 
-       printf("There are %d voyelle and %ld consenants", voyelle, strlen(string) - voyelle - space);
+       printf("There are %d voyelle and %ld consenants\n", voyelle, strlen(string) - voyelle - space);
 
-       printf("%d words there", space + 1);
+       printf("%d words there", space + 1); //this is for formal strings
+       
     return 0;
 }
