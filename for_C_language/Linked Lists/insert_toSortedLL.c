@@ -57,6 +57,8 @@ Node* insert(Node** head)
     Node* p = *head;
     Node* q = NULL;
 
+    //it can be done by using just only single pointer (ex: p) without taking additional pointer(ex: q)
+
     Node* newNode = createSingle();
 
     while(p != NULL)
