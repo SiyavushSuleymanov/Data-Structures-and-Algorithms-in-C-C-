@@ -40,12 +40,43 @@ Node* create(int n)
 
 }
 
+void dealloc(Node** head)
+{
+    Node *p = *head;
+    Node* q = (*head)->next;
+
+    while(q != NULL)
+    {
+        free(p);
+        p = q;
+        q = q->next;
+    }
+    printf("Succeed\n");
+}
+
+void display(Node* node)
+{
+    if(node == NULL)
+    {
+        printf("NULL\n");
+    }
+    else
+    {
+        printf("%d->",node->value);
+        display(node->next);
+    }
+}
+
+
 int main(void)
 {
     int n;
     printf("Enter n: ");
     scanf("%d", &n);
     Node* head = create(n);
-    
+
+    display(head);
+    dealloc(&head);
+
     return 0;
 }
