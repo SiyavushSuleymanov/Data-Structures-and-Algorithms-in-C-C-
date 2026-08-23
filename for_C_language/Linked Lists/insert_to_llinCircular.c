@@ -43,19 +43,33 @@ void displayCircular(Node* node, Node* head, int i)
     }
 }
 
-void deletee(Node* node,Node** head, Node* last, int position)
+void deletee(Node* node,Node** head, Node* last,Node** lastCh, int position, int n)
 {   
+    if(n == 1)
+    {
+        free(*head);
+        *head = NULL;
+        *lastCh = NULL;
+        return;
+    }
     if(position != 1)
     {
         for(int i = 1; i < position-1; i++)
         {
             node = node->next;
         }
+        Node* temp = node->next;
         node->next = (node->next)->next;
+        if(position == n)
+        {
+            *lastCh = node;
+        }
+        free(temp);
     }
     else
     {
         last->next = node->next;
+        free(node);
         *head = last->next;
     }
 }
@@ -96,6 +110,12 @@ int main(void)
     int position;
     scanf("%d",&position);
 
-    deletee(head, &head, last, position);
+    deletee(head, &head, last,&last, position, n);
+    n--;
+    if(n == 0){
+        printf("NULL\n");
+        return 0;
+    }
     displayCircular(head, head, 1);
+    return 0;
 }
