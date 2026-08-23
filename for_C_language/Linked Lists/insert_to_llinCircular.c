@@ -43,16 +43,21 @@ void displayCircular(Node* node, Node* head, int i)
     }
 }
 
-void insert(Node* node, int i)
-{
-    for(int k = 1; k < i; k++)
+void deletee(Node* node,Node** head, Node* last, int position)
+{   
+    if(position != 1)
     {
-        node = node->next;
+        for(int i = 1; i < position-1; i++)
+        {
+            node = node->next;
+        }
+        node->next = (node->next)->next;
     }
-
-    Node* added = create();
-    added->next = node->next;
-    node->next = added;
+    else
+    {
+        last->next = node->next;
+        *head = last->next;
+    }
 }
 
 int main(void)
@@ -82,7 +87,7 @@ int main(void)
 
     displayCircular(head, head, 1);
 
-    printf("To which position you want to add: ");
+    printf("To which position you want to delete: ");
     for(int i = 1; i < n+1; i++)
     {
         printf("%d ", i);
@@ -91,6 +96,6 @@ int main(void)
     int position;
     scanf("%d",&position);
 
-    insert(head, position);
+    deletee(head, &head, last, position);
     displayCircular(head, head, 1);
 }
