@@ -13,6 +13,33 @@ void threeDots(void);
 void singly_linkedList(void);
 Node_SL* create_sl(void);
 void display_sl(Node_SL*);
+void insert_sl(Node_SL** , Node_SL* , int);
+
+void insert_sl(Node_SL** head, Node_SL* node, int index)
+{
+    Node_SL* inserted = create_sl();
+
+    if(inserted == NULL)
+    {
+        printf("Failed\n");
+        return;
+    }
+
+    if(index == 1)
+    {
+        inserted->next = *head;
+        *head = inserted;
+    }
+    else
+    {
+        for(int i = 1; i < index-1; i++)
+        {
+            node = node->next;
+        }
+        inserted->next = node->next;
+        node->next = inserted;
+    }
+}
 
 void display_sl(Node_SL* node)
 {
@@ -69,6 +96,7 @@ void singly_linkedList(void)
 
     Node_SL* head = NULL;
     Node_SL* last = NULL;
+    int size = 0;
 
     while(true)
     {
@@ -90,7 +118,6 @@ void singly_linkedList(void)
     if(section == 1)
     {
         threeDots();
-        int size;
         printf("How many number you'll have: ");
         scanf("%d", &size);
         for(int i = 0; i < size; i++)
@@ -119,6 +146,25 @@ void singly_linkedList(void)
     if(section == 2)
     {
         display_sl(head);
+    }
+
+    if(section == 3)
+    {
+        printf("Available indexes: ");
+        for(int i = 1; i < size+1; i++)
+        {
+            printf("%d ", i);
+        }
+        printf("\nEnter index: ");
+        int index;
+        scanf("%d", &index);
+
+        if(index > size)
+        {
+            printf("Incorrect index\n");
+            continue;
+        }
+        insert_sl(&head, head, index);
     }
 
 
