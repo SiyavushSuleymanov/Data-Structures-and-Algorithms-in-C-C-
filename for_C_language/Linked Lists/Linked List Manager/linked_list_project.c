@@ -14,6 +14,82 @@ void singly_linkedList(void);
 Node_SL* create_sl(void);
 void display_sl(Node_SL*);
 void insert_sl(Node_SL** , Node_SL* , int);
+void delete_sl(Node_SL**, Node_SL*, int);
+void deleteEntire_sl(Node_SL**, Node_SL*);
+void search_sl(Node_SL*, int);
+void update_sl(Node_SL*, int);
+
+
+void update_sl(Node_SL* node, int index)
+{
+    if(index == 1)
+    {
+        printf("Enter new value: ");
+        scanf("%d", &node->value);
+    }
+    else
+    {
+        for(int i = 1; i < index; i++)
+        {
+            node = node->next;
+        }
+        printf("Enter new value: ");
+        scanf("%d", &node->value);
+    }
+}
+
+
+void search_sl(Node_SL* node, int number)
+{
+    int index = 1;
+    while(node != NULL)
+    {
+        if(node->value == number)
+        {
+            printf("Number found at %d index\n", index);
+            return;
+        }
+        index++;
+        node->next = node;
+    }
+    printf("Number is not found\n");
+}
+
+void deleteEntire_sl(Node_SL** head, Node_SL* node)
+{
+
+    Node_SL* temp;
+    while(node != NULL)
+    {
+        
+        temp = node;
+        node = node->next;
+        free(temp);
+    }
+    *head = NULL;
+}
+
+
+void delete_sl(Node_SL** head, Node_SL* node, int index)
+{
+    if(index == 1)
+    {
+        Node_SL* temp = *head;
+        *head = (*head)->next;
+        free(temp);
+    }
+    else
+    {
+        for(int i = 1; i < index-1; i++)
+        {
+            node = node->next;
+        }
+        Node_SL* temp = node->next;
+        node->next = node->next->next;
+        free(temp);
+    }
+}
+
 
 void insert_sl(Node_SL** head, Node_SL* node, int index)
 {
@@ -32,7 +108,7 @@ void insert_sl(Node_SL** head, Node_SL* node, int index)
     }
     else
     {
-        for(int i = 1; i < index-1; i++)
+        for(int i = 1; i < index; i++)
         {
             node = node->next;
         }
@@ -115,6 +191,23 @@ void singly_linkedList(void)
         continue;
     }
 
+    if(section == 1 && head != NULL)
+    {
+        printf("You already have linked list\n");
+        printf("Choices:\n 1.Continue with current linked list\n 2.Create new one\n");
+        int subChoice;
+        scanf("%d", &subChoice);
+
+        if(subChoice == 1)
+        {
+            continue;
+        }
+        else if(subChoice == 2)
+        {
+            deleteEntire_sl(&head, head);
+        }
+    }
+
     if(section == 1)
     {
         threeDots();
@@ -151,6 +244,26 @@ void singly_linkedList(void)
     if(section == 3)
     {
         printf("Available indexes: ");
+        for(int i = 1; i <= size+1; i++)
+        {
+            printf("%d ", i);
+        }
+        printf("\nEnter index: ");
+        int index;
+        scanf("%d", &index);
+
+        if(index > size)
+        {
+            printf("Incorrect index\n");
+            continue;
+        }
+        size++;
+        insert_sl(&head, head, index);
+    }
+
+    if(section == 4)
+    {
+        printf("Available indexes: ");
         for(int i = 1; i < size+1; i++)
         {
             printf("%d ", i);
@@ -164,9 +277,32 @@ void singly_linkedList(void)
             printf("Incorrect index\n");
             continue;
         }
-        insert_sl(&head, head, index);
+        size--;
+        delete_sl(&head, head, index);
     }
 
+    if(section == 5)
+    {
+        int number;
+        printf("You are searching for which number: ");
+        scanf("%d", &number);
+
+        search_sl(head, number);
+    }
+
+    if(section == 6)
+    {
+        printf("Which node's value you want to change: ");
+        int node_num;
+        scanf("%d", &node_num);
+
+        if(node_num > size)
+        {
+            printf("Incorrect node number\n");
+            continue;
+        }
+        update_sl(head, node_num);
+    }
 
 
     }
