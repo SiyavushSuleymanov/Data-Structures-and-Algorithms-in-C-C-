@@ -19,6 +19,119 @@ void deleteEntire_sl(Node_SL**, Node_SL*);
 void search_sl(Node_SL*, int);
 void update_sl(Node_SL*, int);
 int countNodes_sl(Node_SL*);
+int maximum_sl(Node_SL*);
+int minimum_sl(Node_SL*);
+int sum_sl(Node_SL*);
+void ifsorted_sl(Node_SL*);
+void removeDup_sl(Node_SL* );
+void reverse_sl(Node_SL**, Node_SL*);
+
+
+void reverse_sl(Node_SL** head, Node_SL* node)
+{
+    Node_SL* r = NULL;
+    Node_SL* p = NULL;
+    Node_SL* q = node;
+
+    while(q!= NULL)
+    {
+        r = p;
+        p = q;
+        
+        if(q->next == NULL)
+        {
+            *head = q;
+        }
+    
+        q = q->next;
+        p->next = r;
+    }
+}
+
+
+void removeDup_sl(Node_SL* node)
+{
+    Node_SL* p = node;
+    Node_SL* q = node->next;
+
+    Node_SL* temp = NULL;
+
+    while(q != NULL)
+    {
+        if(p->value == q->value)
+        {
+            temp = q;
+            q = q->next;
+            free(temp);
+            p->next = q;
+        }
+        else
+        {
+            p = p->next;
+            q = q->next;
+        }
+    }
+    printf("Finished\n");
+}
+
+void ifsorted_sl(Node_SL* node)
+{
+    while(node->next != NULL)
+    {
+        if(node->value > node->next->value)
+        {
+            printf("Not sorted\n");
+            return;
+        }
+        node = node->next;
+    }
+    printf("Sorted\n");
+    return;
+}
+int sum_sl(Node_SL* node)
+{
+    if(node == NULL)
+    {
+        return 0;
+    }
+    else
+    {
+        return node->value + sum_sl(node->next);
+    }
+}
+
+
+int minimum_sl(Node_SL* node)
+{
+    int minimum = node->value;
+    
+    while(node != NULL)
+    {
+        if(node->value < minimum)
+        {
+            minimum = node->value;
+        }
+
+        node = node->next;
+    }
+    return minimum;
+}
+
+int maximum_sl(Node_SL* node)
+{
+    int max = node->value;
+
+    while(node != NULL)
+    {
+        if(node->value > max)
+        {
+            max = node->value;
+        }
+        node = node->next;
+    }
+
+    return max;
+}
 
 int countNodes_sl(Node_SL* node)
 {
@@ -171,8 +284,8 @@ void singly_linkedList(void)
     printf("5. Search\n");
     printf("6. Update Value\n");
     printf("7. Count Nodes\n");
-    printf("8. Find Minimum\n");
-    printf("9. Find Maximum\n");
+    printf("8. Find Maximum\n");
+    printf("9. Find Minimum\n");
     printf("10. Find Sum\n");
     printf("11. Check If Sorted\n");
     printf("12. Remove Duplicates\n");
@@ -319,7 +432,42 @@ void singly_linkedList(void)
 
     if(section == 7)
     {
-        printf("Number of nodes is %d", countNodes_sl(head));
+        printf("Number of nodes is %d\n", countNodes_sl(head));
+    }
+
+    if(section == 8)
+    {
+        printf("Maximum number is %d\n", maximum_sl(head));
+    }
+
+    if(section == 9)
+    {
+        printf("Minimum number is %d\n", minimum_sl(head));
+    }
+
+    if(section == 10)
+    {
+        printf("Sum of values is %d\n", sum_sl(head));
+    }
+
+    if(section == 11)
+    {
+        ifsorted_sl(head);
+    }
+
+    if(section == 12)
+    {
+        removeDup_sl(head);
+    }
+
+    if(section == 16)
+    {
+        deleteEntire_sl(&head, head);
+    }
+
+    if(section == 13)
+    {
+        reverse_sl(&head, head);
     }
 
     }
