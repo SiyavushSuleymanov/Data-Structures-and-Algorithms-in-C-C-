@@ -25,6 +25,108 @@ int sum_sl(Node_SL*);
 void ifsorted_sl(Node_SL*);
 void removeDup_sl(Node_SL* );
 void reverse_sl(Node_SL**, Node_SL*);
+void merge_sl(Node_SL**, Node_SL*);
+
+void merge_sl(Node_SL** head, Node_SL* node)
+{
+    printf("For merging linked lists, you are in need of another ll\n");
+
+    printf("Enter number of nodes in new linked list: ");
+    int n;
+    scanf("%d", &n);
+
+    if(n == 0)
+    {
+        display_sl(node);
+        return;
+    }
+    
+    Node_SL* newNode = NULL;
+    Node_SL* lastNode = NULL;
+
+    for(int i = 1; i < n+1; i++)
+    {
+        Node_SL* nodeofNll = create_sl();
+
+        if(nodeofNll == NULL)
+        {
+            printf("Failed\n");
+            return;
+        }
+
+        if(newNode == NULL)
+        {
+            newNode = nodeofNll;
+            lastNode = nodeofNll;
+        }
+        else
+        {
+            lastNode->next = nodeofNll;
+            lastNode = nodeofNll;
+        }
+    }
+
+    Node_SL* mergeHead = NULL;
+    Node_SL* tail = NULL;
+
+    if(node->value <= newNode->value)
+    {
+        mergeHead = node;
+        tail = node;
+        node = node->next;
+    }
+    else
+    {
+        mergeHead = newNode;
+        tail = newNode;
+        newNode = newNode->next;
+    }
+
+    while(node != NULL && newNode != NULL)
+    {
+        if(node->value < newNode->value)
+        {
+            tail->next = node;
+            tail = node;
+            node = node->next;
+        }
+        else if(newNode->value < node->value)
+        {
+            tail->next = newNode;
+            tail = newNode;
+            newNode = newNode->next;
+
+        }
+        else
+        {
+           tail ->next = node;
+           tail = node;
+
+           tail->next = newNode;
+           tail = newNode;
+
+           node = node->next;
+           newNode = newNode->next;
+        }
+    } 
+
+    while(node != NULL)
+    {
+        tail->next = node;
+        tail = node;
+        node = node->next;
+    }
+
+    while(newNode != NULL)
+    {
+        tail->next = newNode;
+        tail = newNode;
+        newNode = newNode->next;
+    }
+
+    display_sl(mergeHead);
+
+}
 
 
 void reverse_sl(Node_SL** head, Node_SL* node)
@@ -468,6 +570,11 @@ void singly_linkedList(void)
     if(section == 13)
     {
         reverse_sl(&head, head);
+    }
+
+    if(section == 14)
+    {
+        merge_sl(&head, head);
     }
 
     }
