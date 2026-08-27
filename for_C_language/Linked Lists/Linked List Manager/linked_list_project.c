@@ -25,9 +25,9 @@ int sum_sl(Node_SL*);
 void ifsorted_sl(Node_SL*);
 void removeDup_sl(Node_SL* );
 void reverse_sl(Node_SL**, Node_SL*);
-void merge_sl(Node_SL**, Node_SL*);
+void merge_sl(Node_SL**, Node_SL*, int*);
 
-void merge_sl(Node_SL** head, Node_SL* node)
+void merge_sl(Node_SL** head, Node_SL* node, int* size)
 {
     printf("For merging linked lists, you are in need of another ll\n");
 
@@ -40,7 +40,7 @@ void merge_sl(Node_SL** head, Node_SL* node)
         display_sl(node);
         return;
     }
-    
+
     Node_SL* newNode = NULL;
     Node_SL* lastNode = NULL;
 
@@ -99,14 +99,16 @@ void merge_sl(Node_SL** head, Node_SL* node)
         }
         else
         {
-           tail ->next = node;
+           tail->next = node;
            tail = node;
+           node = node->next;
 
            tail->next = newNode;
            tail = newNode;
-
-           node = node->next;
            newNode = newNode->next;
+
+           
+           
         }
     } 
 
@@ -124,7 +126,8 @@ void merge_sl(Node_SL** head, Node_SL* node)
         newNode = newNode->next;
     }
 
-    display_sl(mergeHead);
+    *head = mergeHead;
+    *size += n;
 
 }
 
@@ -574,7 +577,7 @@ void singly_linkedList(void)
 
     if(section == 14)
     {
-        merge_sl(&head, head);
+        merge_sl(&head, head, &size);
     }
 
     }
