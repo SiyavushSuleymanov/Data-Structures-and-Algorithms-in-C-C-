@@ -18,6 +18,19 @@ void delete_sl(Node_SL**, Node_SL*, int);
 void deleteEntire_sl(Node_SL**, Node_SL*);
 void search_sl(Node_SL*, int);
 void update_sl(Node_SL*, int);
+int countNodes_sl(Node_SL*);
+
+int countNodes_sl(Node_SL* node)
+{
+    if(node == NULL)
+    {
+        return 0;
+    }
+    else
+    {
+        return 1 + countNodes_sl(node->next);
+    }
+}
 
 
 void update_sl(Node_SL* node, int index)
@@ -50,7 +63,7 @@ void search_sl(Node_SL* node, int number)
             return;
         }
         index++;
-        node->next = node;
+        node = node->next;
     }
     printf("Number is not found\n");
 }
@@ -244,7 +257,7 @@ void singly_linkedList(void)
     if(section == 3)
     {
         printf("Available indexes: ");
-        for(int i = 1; i <= size+1; i++)
+        for(int i = 1; i < size+1; i++)
         {
             printf("%d ", i);
         }
@@ -304,6 +317,10 @@ void singly_linkedList(void)
         update_sl(head, node_num);
     }
 
+    if(section == 7)
+    {
+        printf("Number of nodes is %d", countNodes_sl(head));
+    }
 
     }
     
