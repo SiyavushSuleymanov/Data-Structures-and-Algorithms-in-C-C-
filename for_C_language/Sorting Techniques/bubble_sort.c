@@ -6,6 +6,7 @@ int main(void)
     int array[5] = {8, 5, 7, 3, 2};
     int n = 5;
 
+    
     int temp = 0;
     int flag = 0; //for checking adaptive array
 

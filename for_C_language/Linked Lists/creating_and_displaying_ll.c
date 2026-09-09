@@ -28,7 +28,8 @@ Node* createNode(int n)
         scanf("%d", &newNode->value);
 
         newNode->next = NULL;
-
+        
+        
         if(head == NULL)
         {
             head = newNode;
