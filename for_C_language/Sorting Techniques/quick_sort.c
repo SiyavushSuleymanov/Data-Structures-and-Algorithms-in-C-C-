@@ -9,7 +9,7 @@ int partition(int array[], int low, int high)
   
     while(1)
     {
-        while(array[i] <= pivot && i <= high)
+        while(i <= high && array[i] <= pivot ) //key point is you must write i <= high first (left side of &&)
         {
             i++;
         }
@@ -46,8 +46,8 @@ void quickSort(int array[], int low, int high)
 
 int main(void)
 {
-    int array[7] = {7, 2, 9, 4, 3, 8, 5};
-    int size = 7;
+    int array[5] = {5, 4, 3, 2, 1};
+    int size = 5;
     int low = 0, high = size-1;
     quickSort(array, low, high);
     display(array, size);
