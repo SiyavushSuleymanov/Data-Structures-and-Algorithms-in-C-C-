@@ -9,6 +9,38 @@ typedef struct Node
 }Node;
 
 
+Node* create(void);
+void display(Node* );
+int isEmpty(Node* );
+int push(Node** );
+
+
+int push(Node** top)
+{
+    Node* newNode = create();
+    Node* assist = NULL;
+
+    if(newNode == NULL)
+    {
+        printf("Failed\n");
+        return 404;
+    }
+    assist = newNode;
+    assist->next = *top;
+    *top = assist;
+
+    return ((*top)->data);
+}
+
+int isEmpty(Node* top)
+{
+    if(top == NULL)
+    {
+        return 1;
+    }
+    return 0;
+}
+
 Node* create(void)
 {
     Node* newNode = (Node*)malloc(sizeof(Node));
@@ -46,6 +78,11 @@ int main(void)
 
     printf("Let's create stack\n");
     top = create();
+    if(top == NULL)
+    {
+        return 1;
+    }
+
     while(true)
     {
         printf("Continue: 1(Yes)/0(No): ");
@@ -59,6 +96,23 @@ int main(void)
         top = assist;
     }
 
+    //display function
+    display(top);
+
+    //isEmpty function
+    if(isEmpty)
+    {
+        printf("Stack is empty\n");
+    }
+    else
+    {
+        printf("Stack is full\n");
+    }
+
+    //push
+    printf("Pushed number is %d\n", push(&top));
+
+    //display after pushing
     display(top);
 
     return 0;
