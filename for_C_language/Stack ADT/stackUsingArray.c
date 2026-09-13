@@ -15,7 +15,7 @@ typedef struct Stack
 
 //operations on the stac;
 /*
-pop - not yet
+pop - completed
 push - completed
 peek - not yet
 isEmpty - completed
@@ -27,9 +27,18 @@ int isEmpty(Stack);
 int isFull(Stack );
 void display(Stack );
 int pop(Stack*);
-
+int peek(Stack);
 //top contains the address of the last element
 //we start it from -1 at first, because first element will be in 0th address
+
+int peek(Stack st){
+    if(isEmpty(st))
+    {
+        printf("Stack is empty\n");
+        return -1;
+    }
+    return st.stack[st.top];
+}
 
 int pop(Stack* st)
 {
@@ -140,6 +149,9 @@ int main(void)
 
     //again display after popping
     display(st);
+
+    //peek function
+    printf("Peek function: %d\n", peek(st));
 
     return 0;
 }
