@@ -15,20 +15,26 @@ typedef struct Stack
 
 //operations on the stac;
 /*
-pop
-push 
-peek
-isEmpty
-isFull
+pop - not yet
+push - completed
+peek - not yet
+isEmpty - completed
+isFull - completed
 */
 
 void push(Stack*);
 int isEmpty(Stack);
 int isFull(Stack );
 void display(Stack* );
+void pop(Stack*);
 
 //top contains the address of the last element
 //we start it from -1 at first, because first element will be in 0th address
+
+void pop(Stack* st)
+{
+    
+}
 
 void push(Stack* st)
 {
@@ -112,6 +118,7 @@ int main(void)
     {
         printf("Stack is not full\n");
     }
+    
 
 
     //push - inserting an element
@@ -122,3 +129,5 @@ int main(void)
 
     return 0;
 }
+
+//snjcshcishcushjchs 
