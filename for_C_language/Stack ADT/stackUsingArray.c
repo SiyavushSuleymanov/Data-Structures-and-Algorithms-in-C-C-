@@ -22,21 +22,31 @@ isEmpty - completed
 isFull - completed
 */
 
-void push(Stack*);
+int push(Stack*);
 int isEmpty(Stack);
 int isFull(Stack );
-void display(Stack* );
-void pop(Stack*);
+void display(Stack );
+int pop(Stack*);
 
 //top contains the address of the last element
 //we start it from -1 at first, because first element will be in 0th address
 
-void pop(Stack* st)
+int pop(Stack* st)
 {
+   if((isEmpty(*st)))
+   {
+    printf("Stack underflow\n");
+    return -1;
+   }
     
+   int x = -1; //this is used for saving last number, because we return last popped number
+   x= st->stack[st->top];
+   (st->top)--;
+
+   return x;
 }
 
-void push(Stack* st)
+int push(Stack* st)
 {
     char ans[4];
     printf("Continue: Yes/No: ");
@@ -46,7 +56,7 @@ void push(Stack* st)
             if(isFull(*st))
             {
                 printf("Stack is full\n");
-                return;
+                return st->stack[st->top];
             }
             (*st).top++;
             printf("Enter number: ");
@@ -54,10 +64,8 @@ void push(Stack* st)
             push(st); 
 
         }
-        else
-        {
-            return;
-        }
+
+        return st->stack[st->top];
 }
 
 int isEmpty(Stack st)
@@ -78,16 +86,16 @@ int isFull(Stack st)
     return 0;
 }
 
-void display(Stack* st)
+void display(Stack st)
 {
-    if((*st).top == -1)
+    if(st.top == -1)
     {
         printf("None\n");
         return;
     }
-    printf("%d\n", (*st).stack[(*st).top]);
+    printf("%d\n", (st.stack[st.top]));
     printf("↓\n");
-    (*st).top--;
+    st.top--;
     display(st);  
 }
 
@@ -118,16 +126,20 @@ int main(void)
     {
         printf("Stack is not full\n");
     }
-    
+
 
 
     //push - inserting an element
-    push(&st);
+    printf("Last pushed is %d\n", push(&st));
     
     //display function is in the header file
-    display(&st);
+    display(st);
+
+    //pop function
+    printf("Last popped is %d\n", pop(&st));
+
+    //again display after popping
+    display(st);
 
     return 0;
 }
-
-//snjcshcishcushjchs 
