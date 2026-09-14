@@ -14,7 +14,16 @@ void display(Node* );
 int isEmpty(Node* );
 int push(Node** );
 int pop(Node** );
+int peek(Node* );
 
+int peek(Node* top)
+{
+    if(top == NULL)
+    {
+        return -1;
+    }
+    return top->data;
+}
 
 
 
@@ -136,5 +145,7 @@ int main(void)
     //displaying after pop
     display(top);
 
+    //peeek function
+    printf("Peek result: %d\n", peek(top));
     return 0;
 }
