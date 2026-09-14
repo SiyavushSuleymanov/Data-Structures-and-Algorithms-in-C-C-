@@ -13,6 +13,9 @@ Node* create(void);
 void display(Node* );
 int isEmpty(Node* );
 int push(Node** );
+int pop(Node** );
+
+
 
 
 int push(Node** top)
@@ -39,6 +42,18 @@ int isEmpty(Node* top)
         return 1;
     }
     return 0;
+}
+
+int pop(Node** top)
+{
+    Node* assist = *top;
+    int popped = assist->data;
+    *top = (*top)->next;
+
+    free(assist);
+    assist = NULL;
+
+    return popped;
 }
 
 Node* create(void)
@@ -100,7 +115,7 @@ int main(void)
     display(top);
 
     //isEmpty function
-    if(isEmpty)
+    if(isEmpty(top))
     {
         printf("Stack is empty\n");
     }
@@ -113,6 +128,12 @@ int main(void)
     printf("Pushed number is %d\n", push(&top));
 
     //display after pushing
+    display(top);
+
+    //pop function
+    printf("Popped number is %d\n", pop(&top));
+
+    //displaying after pop
     display(top);
 
     return 0;
