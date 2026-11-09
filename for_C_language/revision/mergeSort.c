@@ -27,7 +27,7 @@ void merge(int array[], int temp[], int left, int mid, int right)
     {
         temp[index++] = array[j++];
     }
-    for(int m = 0; m < index; m++)
+    for(int m = left; m < index; m++)
     {
         array[m] = temp[m];
     }
