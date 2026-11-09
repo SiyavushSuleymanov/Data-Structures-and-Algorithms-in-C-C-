@@ -27,6 +27,19 @@ Node* create(void)
     return newNode;
 }
 
+void insert(Node* node, int position)
+{
+    for(int i = 0; i < position - 2; i++)
+    {
+        node = node->next;
+    }
+    Node* newNode = create();
+    newNode->next = node->next;
+    newNode->before = node;
+    node->next->before = newNode;
+    node->next = newNode;
+}
+
 void display(Node* node)
 {
     if(node == NULL)
@@ -72,9 +85,14 @@ int main(void)
             last->next = newNode;
             newNode->before = last;
             last = newNode;
+            
         }
     }
 
+    printf("Enter position: ");
+    int position;
+    scanf("%d", &position);
+    insert(head, position);
     display(head);
     return 0;
 }

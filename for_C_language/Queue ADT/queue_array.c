@@ -38,6 +38,11 @@ void dequeue(Queue* q)
     {
         printf("Dequeued number: %d", q->queue[q->front]);
         q->front++;
+        if(q->front > q->rear)
+        {
+            q->front = -1;
+            q->rear = -1;
+        }
         
     }
     else
@@ -74,16 +79,13 @@ void display(Queue q)
     }
     else
     {
-        while(q.front != q.size)
+        while(q.front <= q.rear)
         {
             printf("%d > ", q.queue[q.front]);
             q.front++;
         }
     }
 }
-
-
-
 
 int main(void)
 {
@@ -125,6 +127,8 @@ int main(void)
         break;
     }
     }
+
+    free(q1.queue);
 
 
 

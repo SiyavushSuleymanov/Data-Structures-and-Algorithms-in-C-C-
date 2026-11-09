@@ -8,7 +8,63 @@ void insertion_sort(int*, int);
 void selection_sort(int*, int);
 
 
+void mergeSort(int array[], int left, int mid, int right)
+{
+    int L[mid - left + 1];
+    int R[right - mid];
 
+    for(int i = 0; i < mid - left + 1; i++)
+    {
+        L[i] = array[left+i];
+    }
+    for(int i = 0; i < right - mid; i++)
+    {
+        R[i] = array[mid + 1 + i];
+    }
+
+    int i = 0, j = 0;
+    int k = left;
+
+    while(i < mid - left + 1 && j < right - mid)
+    {
+        if(L[i] < R[j])
+        {
+            array[k++] = L[i++];
+        }
+        else if(L[i] > R[j])
+        {
+            array[k++] = R[j++];
+        }
+        else
+        {
+            array[k++] = L[i++];
+            array[k++] = R[j++];
+        }
+        
+    }
+    while (i < mid - left + 1)
+    {
+        array[k++] = L[i++];
+    }
+    while(j < right - mid)
+    {
+        array[k++] = R[j++];
+    }
+}
+
+void merge(int array[], int left, int right)
+{
+    if(left <  right)
+    {
+         int mid = left + (right - left)/2;
+
+         merge(array, left, mid);
+         merge(array, mid + 1, right);
+
+         mergeSort(array, left, mid, right);
+    }
+
+}
 
 void selection_sort(int* arr, int size)
 {
@@ -24,6 +80,7 @@ void selection_sort(int* arr, int size)
             }
         }
         swap(&arr[i], &arr[min_Index]);
+        display(arr, size);
     }
 }
 void display(int arr[], int size)
@@ -32,6 +89,7 @@ void display(int arr[], int size)
     {
         printf("%d ", arr[i]);
     }
+    printf("\n");
 }
 
 void insertion_sort(int arr[], int size)
@@ -47,6 +105,7 @@ void insertion_sort(int arr[], int size)
             j--;
         }
         arr[j+1] = key;
+        display(arr, size);
     }
 }
 
@@ -71,6 +130,7 @@ void bubble_Sort(int arr[], int size)
                 flag = 1;
             }
         }
+        display(arr, size);
         if(!flag)
         {
             printf("Already sorted\n");
@@ -78,6 +138,8 @@ void bubble_Sort(int arr[], int size)
         }
     }
 }
+
+
 
 
 int main(void)
@@ -96,7 +158,7 @@ int main(void)
     }
 
 
-    printf("Sorting techniques: \n1)Bubble Sort\n2)Insertion Sort\n3)Selection Sort\n4)Merge Sort\n");
+    printf("Sorting techniques: \n1)Bubble Sort\n2)Insertion Sort\n3)Selection Sort\n4)Merge Sort\n5)Quick Sort\n");
     int choice;
     printf("Enter section: ");
     scanf("%d", &choice);
@@ -106,15 +168,23 @@ int main(void)
     case 1 :
     bubble_Sort(array, size);
     display(array, size);
-        break;
+    break;
     
     case 2:
     insertion_sort(array, size);
     display(array, size);
+    break;
 
     case 3:
     selection_sort(array, size);
     display(array, size);
+    break;
+
+    case 4:
+    merge(array, 0, size -1);
+    display(array, size);
+    break;
+
     default:
         break;
     }

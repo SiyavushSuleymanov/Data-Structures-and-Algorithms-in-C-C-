@@ -9,10 +9,11 @@ int partition(int array[], int low, int high)
   
     while(1)
     {
-        while(i <= high && array[i] <= pivot ) //key point is you must write i <= high first (left side of &&)
+        while(i <= high && array[i] <= pivot )
         {
             i++;
         }
+        
         while(array[j] > pivot && j > low)
         {
             j--;
@@ -33,20 +34,16 @@ void quickSort(int array[], int low, int high)
 {
     if(low < high)
     {
-
         int pivot_index = partition(array, low, high);
-
         quickSort(array, low, pivot_index -1);
         quickSort(array, pivot_index+1, high);
-
-
     }
 }
 
 
 int main(void)
 {
-    int array[5] = {5, 4, 3, 2, 1};
+    int array[5] = {5, 4, 9, 0, 1};
     int size = 5;
     int low = 0, high = size-1;
     quickSort(array, low, high);
