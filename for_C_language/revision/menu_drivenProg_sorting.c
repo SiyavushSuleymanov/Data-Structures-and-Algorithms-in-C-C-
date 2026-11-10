@@ -91,7 +91,7 @@ void merge(int array[], int temp[], int left, int mid, int right)
     {
         temp[k++] = array[j++];
     }
-    for(int i = 0; i < k; i++)
+    for(int i = left; i < k; i++)
     {
         array[i] = temp[i];
     }
