@@ -22,7 +22,7 @@ int main(void)
             }
             else
             {
-                break;;
+                break;
             }
         }
         for(int k = 0 ; k < size; k++)
