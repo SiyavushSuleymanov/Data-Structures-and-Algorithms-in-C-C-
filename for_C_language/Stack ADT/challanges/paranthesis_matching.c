@@ -13,9 +13,9 @@ int isEmpty(Stack stack)
 {
     if(stack.top == -1)
     {
-        return 0;
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 void push(Stack* stack, char character)

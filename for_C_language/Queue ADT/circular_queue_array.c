@@ -91,7 +91,7 @@ void dequeue(Queue* q)
     {
         printf("Dequqed number is %d\n", q->queue[q->front]);
         q->front = (q->front + 1)%q->size;
-        if(q->front == q->rear + 1)
+        if(q->front == q->rear)
         {
             q->front = -1;
             q->rear = -1;

@@ -1,4 +1,3 @@
-//note: merging is the process of combining two sorted arrays, and after combining make one sorted array
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -6,7 +5,7 @@ typedef struct Node
 {
     int value;
     struct Node* next;
-}Node;
+}Node; //thank y'all
 
 Node* create(int n)
 {
@@ -59,10 +58,10 @@ void display(Node* node)
 
 Node* merging(Node* head1, Node* head2)
 {
-    Node* node1= head1;
-    Node* node2 = head2;
+    Node* node1= head1; //1 4 5
+    Node* node2 = head2; //2 3 6
 
-    Node* mergeHead = NULL;
+    Node* mergeHead = NULL; //1 2 3 4 5 6
     Node* tail = NULL;
 
     if(node1->value <= node2->value)
@@ -79,31 +78,20 @@ Node* merging(Node* head1, Node* head2)
     }
 
     while(node1 != NULL && node2 != NULL)
+{
+    if(node1->value <= node2->value)
     {
-        if(node1->value < node2->value)
-        {
-            tail->next = node1;
-            tail = node1;
-            node1 = node1->next;
-
-        }
-        else if(node1->value > node2->value)
-        {
-            tail->next = node2;
-            tail = node2;
-            node2 = node2->next;
-        }
-        else
-        {
-            tail->next = node1;
-            tail = node1;
-            tail->next = node2;
-            tail = node2;
-
-            node1 = node1->next;
-            node2 = node2->next;
-        }
+        tail->next = node1;
+        tail = node1;
+        node1 = node1->next;
     }
+    else
+    {
+        tail->next = node2;
+        tail = node2;
+        node2 = node2->next;
+    }
+}
 
     while(node1 != NULL)
     {
